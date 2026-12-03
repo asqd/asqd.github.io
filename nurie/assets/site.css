@@ -40,7 +40,8 @@ h1, h2 { font-family: var(--f-display); font-weight: 400; line-height: 1.12; mar
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 16px; font: 800 16px/1 var(--f-body); text-decoration: none; }
 .btn.primary { background: var(--ink); color: var(--paper); }
 .btn.primary:hover { color: var(--paper); filter: brightness(1.15); }
-.btn.soon { background: var(--chip); color: var(--soft); cursor: default; }
+.btn:not(.primary) { background: var(--chip); color: var(--ink); }
+.btn:not(.primary):hover { filter: brightness(.96); }
 .btn small { font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 
 /* мини-кроссворд в шапке */
