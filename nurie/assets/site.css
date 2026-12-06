@@ -61,7 +61,7 @@ h1, h2 { font-family: var(--f-display); font-weight: 400; line-height: 1.12; mar
 .try .hint { margin: 12px 0 0; min-height: 1.4em; font: 700 14px/1.4 var(--f-body); color: var(--soft); text-transform: none; letter-spacing: 0; }
 
 /* скриншоты */
-.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 28px 0 8px; }
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 28px 0 8px; }
 .shots img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); background: var(--cell); }
 
 /* что есть в игре */
@@ -92,7 +92,7 @@ footer p { margin: 0; }
   .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 32px; }
   .try { justify-self: stretch; }
   .nono { justify-content: center; }
-  .shots { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+  .shots { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
   .shots img { scroll-snap-align: center; }
   .features { grid-template-columns: 1fr; }
 }
