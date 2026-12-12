@@ -7,9 +7,9 @@ version: 1.2.0
 Что нового:
 - Новогодний календарь: с 20 декабря по 10 января — новая картинка каждый день
 - Решённые картинки становятся игрушками на ёлке
-- 343 картинки в альбоме, из них 116 новых
+- 116 новых картинок в альбоме
 
 What's new:
 - New Year calendar: a new picture every day from December 20 to January 10
 - Solved pictures become ornaments on the tree
-- 343 pictures in the album, 116 of them new
+- 116 new pictures in the album
