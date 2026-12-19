@@ -11,15 +11,17 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nurie — японские кроссворды</title>
-  <meta name="description" content="Японские кроссворды для телефона: 227 картинок от 5×5 до 30×30, новый узор каждый день, удобное управление и свой редактор.">
+  <meta name="description" content="Японские кроссворды для телефона: 343 картинки от 5×5 до 30×30, новый узор каждый день, удобное управление и свой редактор.">
   <meta name="theme-color" content="#F6F5F1">
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="Nurie — японские кроссворды">
-  <meta property="og:description" content="227 картинок от 5×5 до 30×30, узор дня и удобное управление на телефоне.">
+  <meta property="og:description" content="343 картинки от 5×5 до 30×30, узор дня и удобное управление на телефоне.">
   <meta property="og:image" content="https://asqd.github.io/nurie/assets/og.png">
   <meta property="og:url" content="https://asqd.github.io/nurie/">
   <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ru" href="https://asqd.github.io/nurie/">
+  <link rel="alternate" hreflang="en" href="https://asqd.github.io/nurie/en/">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -30,8 +32,8 @@
         <h1>Числа подскажут, <em>где&nbsp;закрасить</em></h1>
         <p class="lead">Японские кроссворды для телефона. По числам у строк и столбцов клетка за клеткой проявляется картинка — котик, Фудзи, паровозик или ночной город. Угадывать не придётся: каждый кроссворд решается логикой.</p>
         <div class="cta">
-          <a class="btn primary" href="https://www.rustore.ru/catalog/app/app.asqd.nurie">Скачать в RuStore</a>
-          <a class="btn" href="https://vk.com/app54904343">Играть в VK Играх</a>
+          <a class="btn primary" href="https://www.rustore.ru/catalog/app/app.asqd.nurie" target="_blank" rel="noopener">Скачать в RuStore</a>
+          <a class="btn" href="https://vk.com/app54904343" target="_blank" rel="noopener">Играть в VK Играх</a>
         </div>
       </div>
 
@@ -53,7 +55,7 @@
     <section>
       <h2>Что внутри</h2>
       <div class="features">
-        <div class="feature"><b>227 картинок</b><p>Пять глав: от разминки 5×5 до гигантов 30×30. Внутри главы — от лёгких к сложным.</p></div>
+        <div class="feature"><b>343 картинки</b><p>Пять глав: от разминки 5×5 до гигантов 30×30. Внутри главы — от лёгких к сложным.</p></div>
         <div class="feature"><b>Узор дня</b><p>Каждый день новый, у всех один и тот же. Серия дней подряд и архив пропущенных.</p></div>
         <div class="feature"><b>Удобно пальцем</b><p>Протяжка по линии, счётчик клеток, лупа и карта на больших полях, крестовина для точного курсора.</p></div>
         <div class="feature"><b>«Пробую» и проверка</b><p>Смелые предположения можно принять или стереть. Проверка ошибок со штрафом ко времени — по желанию.</p></div>
@@ -66,7 +68,7 @@
   <footer>
     <div class="wrap">
       <p>© 2026 Константин Ермольчев · <a href="mailto:asqd@mail.ru">asqd@mail.ru</a></p>
-      <p><a href="privacy/">Политика конфиденциальности</a></p>
+      <p><a href="privacy/">Политика конфиденциальности</a> · <a href="en/" hreflang="en" lang="en">English</a></p>
     </div>
   </footer>
 
@@ -103,7 +105,7 @@
           rows[k].classList.toggle('done', r); cols[k].classList.toggle('done', c);
           done = done && r && c;
         }
-        if (done) { el.classList.add('solved'); hint.textContent = 'Сердце! В игре таких картинок 227'; }
+        if (done) { el.classList.add('solved'); hint.textContent = 'Сердце! В игре таких картинок 343'; }
         else hint.textContent = 'Числа — сколько клеток закрашено подряд';
       }
     })();

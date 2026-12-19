@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // A shared puzzle (#p=…, the whole picture is in the address) opens in the light game in ../p/ (the share build
+    // from the nurie repo) — before the landing is drawn, and also when the link is pasted into an already open landing
+    const toGame = () => { if (/^#p=/.test(location.hash)) location.replace('../p/' + location.hash); };
+    toGame();
+    addEventListener('hashchange', toGame);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurie — picture logic puzzles</title>
+  <meta name="description" content="Picture logic puzzles for your phone: 343 pictures from 5×5 to 30×30, a new daily puzzle, comfortable controls and your own editor.">
+  <meta name="theme-color" content="#F6F5F1">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:title" content="Nurie — picture logic puzzles">
+  <meta property="og:description" content="343 pictures from 5×5 to 30×30, a daily puzzle and comfortable controls on your phone.">
+  <meta property="og:image" content="https://asqd.github.io/nurie/assets/og.png">
+  <meta property="og:url" content="https://asqd.github.io/nurie/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="ru" href="https://asqd.github.io/nurie/">
+  <link rel="alternate" hreflang="en" href="https://asqd.github.io/nurie/en/">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="brand"><img src="../assets/mark.svg" alt="" width="64" height="64"><span>Nurie</span></div>
+        <h1>The numbers show <em>what&nbsp;to&nbsp;fill</em></h1>
+        <p class="lead">Picture logic puzzles for your phone. The numbers next to each row and column reveal a picture cell by cell — a kitty, Mount Fuji, a steam train or a city at night. No guessing: every puzzle can be solved by logic alone.</p>
+        <div class="cta">
+          <!-- Когда игра выйдет в AppGallery: заменить span на <a class="btn primary" href="ссылка на карточку" target="_blank" rel="noopener">Get it on AppGallery</a> -->
+          <span class="btn primary" aria-disabled="true">Coming soon to AppGallery</span>
+        </div>
+      </div>
+
+      <div class="try" aria-label="A 5 by 5 mini puzzle">
+        <p>Try it: 5 × 5</p>
+        <div class="nono" id="nono"></div>
+        <p class="hint" id="hint" aria-live="polite">Tap the cells</p>
+      </div>
+    </header>
+
+    <div class="shots">
+      <img src="../assets/en-mobile-1-classic.webp" alt="A 20×20 puzzle halfway solved" width="540" height="960" loading="lazy">
+      <img src="../assets/en-mobile-2-album.webp" alt="The album with solved pictures" width="540" height="960" loading="lazy">
+      <img src="../assets/en-mobile-3-giant.webp" alt="A big grid with the magnifier" width="540" height="960" loading="lazy">
+      <img src="../assets/en-mobile-4-themes.webp" alt="Three looks" width="540" height="960" loading="lazy">
+      <img src="../assets/en-mobile-5-pad.webp" alt="The d-pad: one hand moves the cursor, the other draws" width="540" height="960" loading="lazy">
+    </div>
+
+    <section>
+      <h2>What's inside</h2>
+      <div class="features">
+        <div class="feature"><b>343 pictures</b><p>Five chapters, from 5×5 warm-ups to 30×30 giants. Within a chapter, from easy to hard.</p></div>
+        <div class="feature"><b>Daily puzzle</b><p>A new one every day, the same for everyone. A streak of days in a row and an archive of the missed ones.</p></div>
+        <div class="feature"><b>Made for fingers</b><p>Swipe along a line, a cell counter, a magnifier and a map on big grids, a d-pad for a precise cursor.</p></div>
+        <div class="feature"><b>Try mode and checking</b><p>Bold guesses can be kept or wiped at once. Mistake checking with a time penalty — if you want it.</p></div>
+        <div class="feature"><b>Three looks</b><p>Light paper, a squared notebook with a seal after each solve, and a pixel night screen.</p></div>
+        <div class="feature"><b>Your own puzzles</b><p>Draw a picture in the editor — the game tells you right away whether it can be solved by logic.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Konstantin Ermolchev · <a href="mailto:asqd@mail.ru">asqd@mail.ru</a></p>
+      <p><a href="../privacy/en/">Privacy policy</a> · <a href="../" hreflang="ru" lang="ru">Русская версия</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mini puzzle: a 5×5 heart. Once solved, the cells turn red, like a seal.
+    (function () {
+      var sol = ['.#.#.', '#####', '#####', '.###.', '..#..'];
+      var n = 5, on = [], el = document.getElementById('nono'), hint = document.getElementById('hint');
+      function runs(line) { var r = [], k = 0; for (var i = 0; i <= line.length; i++) { if (i < line.length && line[i]) k++; else if (k) { r.push(k); k = 0; } } return r.length ? r : [0]; }
+      var want = sol.map(function (r) { return r.split('').map(function (c) { return c === '#'; }); });
+      var rowClue = want.map(runs), colClue = [];
+      for (var j = 0; j < n; j++) colClue.push(runs(want.map(function (r) { return r[j]; })));
+      var corner = document.createElement('span'); corner.className = 'corner'; el.appendChild(corner);
+      var cols = colClue.map(function (c, j) { var s = document.createElement('span'); s.className = 'clue col'; s.style.gridColumn = j + 2; s.style.gridRow = 1; s.innerHTML = c.map(function (v) { return '<i>' + v + '</i>'; }).join(''); el.appendChild(s); return s; });
+      var rows = [], cells = [];
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('span'); s.className = 'clue row'; s.style.gridRow = i + 2; s.style.gridColumn = 1;
+        s.textContent = rowClue[i].join(' '); el.appendChild(s); rows.push(s); on.push([]);
+        for (var j2 = 0; j2 < n; j2++) {
+          var b = document.createElement('button'); b.type = 'button'; b.style.gridRow = i + 2; b.style.gridColumn = j2 + 2;
+          b.setAttribute('aria-label', 'Row ' + (i + 1) + ', column ' + (j2 + 1)); b.setAttribute('aria-pressed', 'false');
+          b.onclick = (function (i, j) { return function () { toggle(i, j); }; })(i, j2);
+          el.appendChild(b); on[i].push(false); cells.push(b);
+        }
+      }
+      function same(a, b) { return a.join() === b.join(); }
+      function toggle(i, j) {
+        if (el.classList.contains('solved')) return;
+        on[i][j] = !on[i][j];
+        var b = cells[i * n + j]; b.classList.toggle('on', on[i][j]); b.setAttribute('aria-pressed', String(on[i][j]));
+        var done = true;
+        for (var k = 0; k < n; k++) {
+          var r = same(runs(on[k]), rowClue[k]), c = same(runs(on.map(function (x) { return x[k]; })), colClue[k]);
+          rows[k].classList.toggle('done', r); cols[k].classList.toggle('done', c);
+          done = done && r && c;
+        }
+        if (done) { el.classList.add('solved'); hint.textContent = 'A heart! The game has 343 pictures like this'; }
+        else hint.textContent = 'The numbers say how many cells in a row are filled';
+      }
+    })();
+  </script>
+</body>
+</html>

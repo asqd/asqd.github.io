@@ -42,6 +42,7 @@ h1, h2 { font-family: var(--f-display); font-weight: 400; line-height: 1.12; mar
 .btn.primary:hover { color: var(--paper); filter: brightness(1.15); }
 .btn:not(.primary) { background: var(--chip); color: var(--ink); }
 .btn:not(.primary):hover { filter: brightness(.96); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; filter: none; } /* ещё не вышло: кнопка без ссылки */
 .btn small { font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 
 /* мини-кроссворд в шапке */
