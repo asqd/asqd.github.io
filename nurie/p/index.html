@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#F6F5F1">
+  <title>Nurie — японские кроссворды</title>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nurie">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    /* индикатор, пока грузится игра и читается облачное сохранение; первый экран заменит его целиком.
+       Появляется не сразу — при быстрой загрузке его не видно */
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; opacity: 0; animation: boot-in .2s .4s forwards; }
+    .boot i { width: 36px; height: 36px; border: 4px solid rgba(128, 128, 128, .25); border-top-color: rgba(128, 128, 128, .8); border-radius: 50%; animation: boot-spin .8s linear infinite; }
+    @keyframes boot-in { to { opacity: 1; } }
+    @keyframes boot-spin { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { .boot i { animation-duration: 2.4s; } }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DmSZUn7z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CS3ptlhO.css">
+</head>
+<body>
+  <div id="app"><div class="boot" role="status" aria-label="Загрузка…"><i></i></div></div>
+</body>
+</html>
