@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <script>
     // Присланный кроссворд (#p=…, вся картинка в адресе) открывает сама игра в браузере — уходим туда до отрисовки лендинга
-    if (/^#p=/.test(location.hash)) location.replace('https://nurie.81-29-147-11.sslip.io:8443/' + location.hash);
+    // и когда ссылку вставили в адрес уже открытого лендинга: страница не перезагружается, меняется только #
+    const toGame = () => { if (/^#p=/.test(location.hash)) location.replace('https://nurie.81-29-147-11.sslip.io:8443/' + location.hash); };
+    toGame();
+    addEventListener('hashchange', toGame);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nurie — японские кроссворды</title>
