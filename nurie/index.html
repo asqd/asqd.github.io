@@ -2,6 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Присланный кроссворд (#p=…, вся картинка в адресе) открывает сама игра в браузере — уходим туда до отрисовки лендинга
+    if (/^#p=/.test(location.hash)) location.replace('https://nurie.81-29-147-11.sslip.io:8443/' + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nurie — японские кроссворды</title>
   <meta name="description" content="Японские кроссворды для телефона: 227 картинок от 5×5 до 30×30, новый узор каждый день, удобное управление и свой редактор.">
