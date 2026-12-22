@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masu — пиксельные рисунки</title>
+  <meta name="description" content="Простой редактор пиксельных рисунков для телефона и компьютера: холст до 128×128, фигуры, зеркало, свой цвет, картинка PNG. Без рекламы и без регистрации.">
+  <meta name="theme-color" content="#F6F5F1">
+  <link rel="icon" type="image/png" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Masu — пиксельные рисунки">
+  <meta property="og:description" content="Рисуйте по клеточкам на телефоне и компьютере. Без рекламы и без регистрации.">
+  <meta property="og:image" content="https://asqd.github.io/masu/og.png">
+  <link rel="canonical" href="https://asqd.github.io/masu/">
+  <meta property="og:url" content="https://asqd.github.io/masu/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="brand"><img src="mark.png" alt="" width="64" height="64"><span>Masu</span></div>
+        <h1>Рисуйте <em>по&nbsp;клеточкам</em></h1>
+        <p class="lead">Нарисуйте аватарку или спрайт для игры прямо на телефоне. Masu запомнит каждый штрих. Готовый рисунок можно сохранить в PNG с прозрачным фоном.</p>
+        <div class="cta">
+          <a class="btn primary" href="#examples">Посмотреть рисунки</a>
+          <a class="btn" href="mailto:asqd@mail.ru?subject=Masu">Поддержка</a>
+        </div>
+      </div>
+
+      <div class="try" aria-label="Маленький холст 12 на 12">
+        <p>Попробуйте · 12×12</p>
+        <div class="canvas" id="canvas"></div>
+        <div class="swatches" id="swatches" role="group" aria-label="Цвета"></div>
+        <p class="hint" id="hint" aria-live="polite">Рисуйте пальцем или мышью</p>
+      </div>
+    </header>
+
+    <div class="shots" id="examples">
+      <img src="mobile-1-draw.webp" alt="Рисуйте пальцем по клеточкам" width="540" height="960" loading="lazy">
+      <img src="mobile-2-gallery.webp" alt="Все работы под рукой" width="540" height="960" loading="lazy">
+      <img src="mobile-3-png.webp" alt="Сохраняйте PNG без фона" width="540" height="960" loading="lazy">
+      <img src="mobile-4-big.webp" alt="До 128×128 клеток — приближайте детали" width="540" height="960" loading="lazy">
+      <img src="mobile-5-color.webp" alt="Перекрасьте рисунок" width="540" height="960" loading="lazy">
+      <img src="mobile-6-new.webp" alt="Рисуйте без интернета на холсте 16×16" width="540" height="960" loading="lazy">
+    </div>
+
+    <section>
+      <h2>Что умеет</h2>
+      <div class="features">
+        <div class="feature"><b>Холст до 128×128</b><p>Готовые размеры от 10×10 до 64×64 или свой. Большие холсты открываются с лупой и картой всего рисунка.</p></div>
+        <div class="feature"><b>Инструменты</b><p>Карандаш и ластик в одну, две или три клетки, заливка, пипетка, отмена и повтор.</p></div>
+        <div class="feature"><b>Фигуры и зеркало</b><p>Линия, прямоугольник и овал — контуром или залитые. С зеркалом рисунок выходит симметричным.</p></div>
+        <div class="feature"><b>Выделение</b><p>Часть рисунка можно сдвинуть, скопировать, отразить и повернуть.</p></div>
+        <div class="feature"><b>Свой цвет</b><p>Смените один оттенок во всём рисунке или настройте прозрачность цвета.</p></div>
+        <div class="feature"><b>PNG и «Поделиться»</b><p>Картинка в натуральную величину или крупно, ×8 и ×16, с прозрачным фоном — в файл, мессенджер или почту.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Рисунки — ваши</h2>
+      <div class="features">
+        <div class="feature"><b>Сохраняются сами</b><p>Можно закрыть редактор и продолжить с того же места.</p></div>
+        <div class="feature"><b>Только на устройстве</b><p>Без регистрации и без интернета. Копия всех рисунков — одним файлом, с ней они переедут на новый телефон.</p></div>
+        <div class="feature"><b>Без рекламы</b><p>Ничего не всплывает и не отвлекает от рисования.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Константин Ермольчев · <a href="mailto:asqd@mail.ru">asqd@mail.ru</a></p>
+      <p><a href="privacy/index.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Маленький холст: рисовать касанием и протяжкой, цвета как в Masu, ластик. Сердечко уже нарисовано.
+    (function () {
+      var N = 12, COLORS = ['#2C3757', '#D8343F', '#F0B84A', '#5E9E57', '#4F86C6', '#D46F86'];
+      var HEART = ['............', '............', '...##..##...', '..########..', '..########..', '..########..',
+        '...######...', '....####....', '.....##.....', '............', '............', '............'];
+      var el = document.getElementById('canvas'), sw = document.getElementById('swatches'), hint = document.getElementById('hint');
+      var cells = [], cur = COLORS[0], painted = 0, drawing = false, last = null;
+      for (var k = 0; k < N * N; k++) {
+        var c = document.createElement('span');
+        if (HEART[Math.floor(k / N)][k % N] === '#') c.style.background = COLORS[1];
+        el.appendChild(c); cells.push(c);
+      }
+      function pick(color, btn) {
+        cur = color;
+        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      }
+      COLORS.concat([null]).forEach(function (color, i) {
+        var b = document.createElement('button'); b.type = 'button';
+        if (color) { b.style.setProperty('--c', color); b.setAttribute('aria-label', 'Цвет ' + color); }
+        else { b.className = 'erase'; b.setAttribute('aria-label', 'Ластик'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h12M4.5 14.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z"/></svg>'; }
+        b.setAttribute('aria-pressed', String(i === 0));
+        b.onclick = function () { pick(color, b); };
+        sw.appendChild(b);
+      });
+      function at(e) {
+        var r = el.getBoundingClientRect(), s = r.width / N;
+        return [Math.floor((e.clientX - r.left) / s), Math.floor((e.clientY - r.top) / s)];
+      }
+      function put(x, y) {
+        if (x < 0 || y < 0 || x >= N || y >= N) return;
+        var c = cells[y * N + x], v = cur || '';
+        if (c.style.background === '' && !v) return;
+        c.style.background = v;
+        if (++painted === 30) hint.textContent = 'В Masu холст до 128×128, фигуры, зеркало и PNG';
+      }
+      // протяжка: клетки по прямой от прошлой точки, чтобы быстрый штрих шёл без пропусков
+      function paint(e) {
+        var p = at(e), from = last || p, n = Math.max(Math.abs(p[0] - from[0]), Math.abs(p[1] - from[1]));
+        for (var i = 0; i <= n; i++) put(Math.round(from[0] + (p[0] - from[0]) * (n ? i / n : 0)), Math.round(from[1] + (p[1] - from[1]) * (n ? i / n : 0)));
+        last = p;
+      }
+      function stop() { drawing = false; last = null; }
+      el.addEventListener('pointerdown', function (e) { drawing = true; last = null; try { el.setPointerCapture(e.pointerId); } catch (_) {} paint(e); });
+      el.addEventListener('pointermove', function (e) { if (drawing) paint(e); });
+      el.addEventListener('pointerup', stop);
+      el.addEventListener('pointercancel', stop);
+    })();
+  </script>
+</body>
+</html>
