@@ -2,14 +2,16 @@
 # и, если версия здесь новее установленной, предлагает обновиться (значок на главном экране).
 # Меняйте файл, когда обновление уже доступно в RuStore, не раньше.
 # Строки с # — комментарии. Пункты — с «- », не больше пяти, лучше в одну строку.
-version: 1.2.0
+version: 1.3.0
 
 Что нового:
-- Новогодний календарь: с 20 декабря по 10 января — новая картинка каждый день
-- Решённые картинки становятся игрушками на ёлке
-- 116 новых картинок в альбоме
+- 4 новых полотна из 20 кроссвордов — «Японский сад», «Чайный домик», «Вечерний Токио» и «Цветущая сакура».
+- Секретная открытка «Кот у окна» за три разминки без ошибок и подсказок.
+- Фильтры сложности в альбоме и обновлённое обучение.
+- Улучшил управление на больших полях — сохранение масштаба, навигация по мини-карте и быстрое включение крестовины.
 
 What's new:
-- New Year calendar: a new picture every day from December 20 to January 10
-- Solved pictures become ornaments on the tree
-- 116 new pictures in the album
+- 4 new canvases made of 20 puzzles: Japanese Garden, Teahouse, Tokyo at Dusk and Cherry Blossoms.
+- A secret postcard, Cat by the window, for three warm-ups solved with no mistakes or hints.
+- Difficulty filters in the album and an updated tutorial.
+- Better controls on big grids: the zoom is remembered, the mini-map moves you around, and the D-pad turns on quickly.
