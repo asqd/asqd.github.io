@@ -120,6 +120,7 @@ h1 em { font-style: normal; color: var(--user); }
 .levels li:last-child { border-bottom: 1px solid var(--rule); }
 .mini { margin: 0; display: grid; place-items: center; width: 124px; height: 124px; border: 2px solid var(--box); border-radius: 5px; background: var(--cell); color: var(--ink); font: 500 9.6px/12px "IBM Plex Mono", ui-monospace, monospace; }
 .mini.six { font-size: 14px; line-height: 18px; }
+.nb { white-space: nowrap; }
 .levels p { margin-top: 4px; max-width: 32em; color: var(--ink-2); }
 .levels > li > b { font: var(--wd) calc(44px * var(--zd))/1 var(--f-display); font-variant-numeric: lining-nums tabular-nums; }
 
