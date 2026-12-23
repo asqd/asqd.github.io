@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Судоку Kazu — 360 задач с объяснением ходов</title>
+  <meta name="description" content="Судоку для Android: 360 задач от мини 6×6 до экспертных, подсказки с разбором хода, режим «Пробую» и судоку дня. Работает без интернета и регистрации.">
+  <meta name="theme-color" content="#F6F5F1">
+  <script>
+    // Оформление выбираем до отрисовки: сохранённое, а если его нет — ночное для тёмной темы системы
+    (function () {
+      var s; try { s = localStorage.getItem('kazu-site-skin'); } catch (_) {}
+      if (!/^(nurie|masume|ukabu)$/.test(s)) s = matchMedia('(prefers-color-scheme: dark)').matches ? 'ukabu' : 'nurie';
+      document.documentElement.dataset.skin = s;
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://asqd.github.io/kazu/">
+  <link rel="alternate" hreflang="ru" href="https://asqd.github.io/kazu/">
+  <link rel="alternate" hreflang="en" href="https://asqd.github.io/kazu/en/">
+  <link rel="alternate" hreflang="x-default" href="https://asqd.github.io/kazu/">
+  <meta property="og:title" content="Судоку Kazu">
+  <meta property="og:description" content="Подсказка показывает, почему цифра стоит именно здесь. 360 задач, судоку дня, работает без интернета.">
+  <meta property="og:image" content="https://asqd.github.io/kazu/assets/og-ru.png">
+  <meta property="og:url" content="https://asqd.github.io/kazu/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="brand"><img src="assets/icon-192.png" alt="" width="48" height="48">Судоку Kazu</span>
+      <div class="swatches" role="group" aria-label="Оформление"><button type="button" class="sw-nurie" data-set-skin="nurie" aria-pressed="false" aria-label="Бумага" title="Бумага"></button><button type="button" class="sw-masume" data-set-skin="masume" aria-pressed="false" aria-label="Тетрадь" title="Тетрадь"></button><button type="button" class="sw-ukabu" data-set-skin="ukabu" aria-pressed="false" aria-label="Ночь" title="Ночь"></button></div>
+      <a href="en/" hreflang="en" lang="en">English</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="say">
+          <h1>Какая цифра сюда встанет <em>и&nbsp;почему?</em></h1>
+          <p class="lead">Kazu подсветит нужные клетки и объяснит ход словами. Поставить цифру можно самому. В игре 360 судоку, и каждое решается логикой, без угадывания.</p>
+          <div class="cta">
+            <!-- вышло в RuStore: <a class="btn primary" href="https://www.rustore.ru/catalog/app/app.asqd.kazu" target="_blank" rel="noopener">…</a> -->
+            <span class="btn primary soon">Скоро в RuStore</span>
+            <a class="btn" href="mailto:asqd@mail.ru?subject=Kazu">Написать автору</a>
+          </div>
+          <p class="free">Бесплатно, для Android 7.0 и новее</p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="board" id="board" role="group" aria-label="Мини-судоку 6 на 6"></div>
+          <div class="under">
+            <div class="play">
+              <div class="keys" id="keys" role="group" aria-label="Цифры"></div>
+              <div class="tools">
+                <button type="button" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>Подсказка</button>
+                <button type="button" id="erase">Стереть</button>
+              </div>
+            </div>
+            <div class="coach" id="coach" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Как это в игре</h2>
+        <p class="sub">Снимки из игры: трудная задача, проверка догадки и судоку дня.</p>
+        <div class="ways">
+        <article class="way">
+          <h3>Разобрать трудный ход</h3>
+          <p>В трудной задаче подсказка идёт по шагам: сначала приём, который убирает лишние варианты, потом сама цифра.</p>
+          <img src="assets/ru-hint.webp" alt="Подсказка «Скрытая пара» с выделенными клетками и кнопкой «Дальше»" width="640" height="1182" loading="lazy">
+        </article>
+        <article class="way">
+          <h3>Проверить догадку</h3>
+          <p>Включите «Пробую», и новые цифры станут жёлтыми. Сошлось — примите их. Если нет, одно нажатие вернёт поле и заметки, как было.</p>
+          <img src="assets/ru-trial.webp" alt="Жёлтые цифры пробы и кнопки «Принять» и «Стереть пробу»" width="640" height="1182" loading="lazy">
+        </article>
+        <article class="way">
+          <h3>Решать каждый день</h3>
+          <p>Судоку дня у всех одно и то же. Серия растёт, когда вы решаете его в тот же день. Пропущенные ждут в архиве.</p>
+          <img src="assets/ru-daily.webp" alt="Архив судоку дня за декабрь с решёнными днями" width="640" height="1182" loading="lazy">
+        </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>360 судоку</h2>
+        <p class="sub">Пять уровней отличаются приёмами, которые понадобятся. Внутри уровня задачи идут от простых к трудным.</p>
+        <ul class="levels">
+        <li>
+          <pre class="mini six" aria-hidden="true">5 · · · · ·
+· 6 · · · 1
+· 5 3 · · 6
+6 · · 3 5 ·
+4 · · · 6 ·
+· · · · · 5</pre>
+          <div><h3>Мини 6×6</h3><p>Короткие задачи на маленьком поле. С них удобно начать.</p></div>
+          <b>40</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · 5 · 3 · · 2
+9 2 5 · 8 · · 1 ·
+7 · 6 · · · 8 · ·
+2 · · 1 · 5 · 8 ·
+6 · · 2 9 7 · · 1
+· 5 · 8 · 6 · · 7
+· · 3 · · · 6 · 8
+· 4 · · 6 · 1 3 9
+8 · · 3 · 9 · · ·</pre>
+          <div><h3>Лёгкие</h3><p>Хватает одного приёма: найти место, где цифра может стоять.</p></div>
+          <b>60</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · · · 1 2 4 6
+· · 9 · · 3 · · ·
+· · · 8 · · · 1 ·
+· · 6 4 · · 8 2 ·
+· · 5 · 9 · 6 · ·
+· 2 4 · · 6 9 · ·
+· 3 · · · 8 · · ·
+· · · 1 · · 7 · ·
+9 6 7 2 · · · · ·</pre>
+          <div><h3>Средние</h3><p>Пригодятся заметки, запертые цифры и первые пары.</p></div>
+          <b>80</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· 5 · 9 · · 4 · 7
+2 · · · · 6 · 1 ·
+· · · 3 · 5 · · ·
+· 3 6 · · · · 5 9
+· · · · · · · · ·
+9 1 · · · · 7 8 ·
+· · · 6 · 8 · · ·
+· 2 · 1 · · · · 5
+5 · 1 · · 3 · 4 ·</pre>
+          <div><h3>Сложные</h3><p>Без скрытых пар и троек почти не обойтись.</p></div>
+          <b>100</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · 8 · · 5 · ·
+7 6 · · · · · · ·
+· · · 9 · · · 3 1
+· · 1 · 8 · 9 · 7
+· 9 8 7 · 1 2 6 ·
+6 · 4 · 9 · 1 · ·
+2 5 · · · 4 · · ·
+· · · · · · · 1 6
+· · 6 · · 9 · · ·</pre>
+          <div><h3>Эксперт</h3><p>XY-wing нужен в каждой задаче, X-wing — в большинстве.</p></div>
+          <b>80</b>
+        </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Три оформления</h2>
+        <p class="sub">На снимках одна и та же задача. Выберите оформление, и эта страница тоже переоденется.</p>
+        <div class="skins">
+        <button type="button" data-set-skin="nurie" aria-pressed="false">
+          <img src="assets/ru-skin-nurie.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Nurie</b><span>светлая бумага</span>
+        </button>
+        <button type="button" data-set-skin="masume" aria-pressed="false">
+          <img src="assets/ru-skin-masume.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Masume</b><span>тетрадь в клетку</span>
+        </button>
+        <button type="button" data-set-skin="ukabu" aria-pressed="false">
+          <img src="assets/ru-skin-ukabu.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Ukabu</b><span>ночной экран</span>
+        </button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Прежде чем скачать</h2>
+        <dl class="facts">
+        <div><dt>Интернет не нужен</dt><dd>Все задачи уже в игре. Сеть понадобится только рекламе.</dd></div>
+        <div><dt>Регистрации нет</dt><dd>Партии, рекорды и статистика хранятся на вашем устройстве.</dd></div>
+        <div><dt>Реклама есть</dt><dd>Она может появиться, когда вы выходите из партии. Пока вы решаете, её нет.</dd></div>
+        <div><dt>Подсказок три на задачу</dt><dd>Ещё одну можно получить за просмотр ролика, если захотите.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Константин Ермольчев · <a href="mailto:asqd@mail.ru">asqd@mail.ru</a></p>
+      <p><a href="privacy/">Политика конфиденциальности</a></p>
+    </footer>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

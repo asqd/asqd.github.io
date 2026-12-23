@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kazu Sudoku — 360 puzzles that explain the move</title>
+  <meta name="description" content="Sudoku for Android: 360 puzzles from mini 6×6 to expert, hints that explain the move, a guess mode and a daily puzzle. Works offline, no sign-up.">
+  <meta name="theme-color" content="#F6F5F1">
+  <script>
+    // Оформление выбираем до отрисовки: сохранённое, а если его нет — ночное для тёмной темы системы
+    (function () {
+      var s; try { s = localStorage.getItem('kazu-site-skin'); } catch (_) {}
+      if (!/^(nurie|masume|ukabu)$/.test(s)) s = matchMedia('(prefers-color-scheme: dark)').matches ? 'ukabu' : 'nurie';
+      document.documentElement.dataset.skin = s;
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://asqd.github.io/kazu/en/">
+  <link rel="alternate" hreflang="ru" href="https://asqd.github.io/kazu/">
+  <link rel="alternate" hreflang="en" href="https://asqd.github.io/kazu/en/">
+  <link rel="alternate" hreflang="x-default" href="https://asqd.github.io/kazu/">
+  <meta property="og:title" content="Kazu Sudoku">
+  <meta property="og:description" content="The hint shows why a digit belongs there. 360 puzzles, a daily sudoku, works offline.">
+  <meta property="og:image" content="https://asqd.github.io/kazu/assets/og-en.png">
+  <meta property="og:url" content="https://asqd.github.io/kazu/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="brand"><img src="../assets/icon-192.png" alt="" width="48" height="48">Kazu Sudoku</span>
+      <div class="swatches" role="group" aria-label="Theme"><button type="button" class="sw-nurie" data-set-skin="nurie" aria-pressed="false" aria-label="Paper" title="Paper"></button><button type="button" class="sw-masume" data-set-skin="masume" aria-pressed="false" aria-label="Notebook" title="Notebook"></button><button type="button" class="sw-ukabu" data-set-skin="ukabu" aria-pressed="false" aria-label="Night" title="Night"></button></div>
+      <a href="../" hreflang="ru" lang="ru">Русский</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="say">
+          <h1>Which digit goes here, <em>and&nbsp;why?</em></h1>
+          <p class="lead">Kazu highlights the cells that matter and explains the move in words. You can place the digit yourself. There are 360 puzzles, and logic solves every one of them. No guessing.</p>
+          <div class="cta">
+            <!-- вышло в RuStore: <a class="btn primary" href="https://www.rustore.ru/catalog/app/app.asqd.kazu" target="_blank" rel="noopener">…</a> -->
+            <span class="btn primary soon">Coming soon to RuStore</span>
+            <a class="btn" href="mailto:asqd@mail.ru?subject=Kazu">Write to the author</a>
+          </div>
+          <p class="free">Free, for Android 7.0 and up</p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="board" id="board" role="group" aria-label="Mini sudoku, 6 by 6"></div>
+          <div class="under">
+            <div class="play">
+              <div class="keys" id="keys" role="group" aria-label="Digits"></div>
+              <div class="tools">
+                <button type="button" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>Hint</button>
+                <button type="button" id="erase">Erase</button>
+              </div>
+            </div>
+            <div class="coach" id="coach" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>How it plays</h2>
+        <p class="sub">Screens from the game: a hard puzzle, testing a guess and the daily sudoku.</p>
+        <div class="ways">
+        <article class="way">
+          <h3>Work through a hard move</h3>
+          <p>On a hard puzzle the hint goes step by step: first the technique that rules digits out, then the digit itself.</p>
+          <img src="../assets/en-hint.webp" alt="A “Hidden pair” hint with highlighted cells and a Next button" width="640" height="1182" loading="lazy">
+        </article>
+        <article class="way">
+          <h3>Test a guess</h3>
+          <p>Turn on “Trying” and new digits go yellow. If they fit, keep them. If not, one tap puts the grid and notes back as they were.</p>
+          <img src="../assets/en-trial.webp" alt="Yellow guess digits with the Keep and Erase guesses buttons" width="640" height="1182" loading="lazy">
+        </article>
+        <article class="way">
+          <h3>Play every day</h3>
+          <p>Everyone gets the same daily sudoku. Solve it on its day to extend your streak. Missed ones wait in the archive.</p>
+          <img src="../assets/en-daily.webp" alt="Daily sudoku archive for December with solved days" width="640" height="1182" loading="lazy">
+        </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>360 puzzles</h2>
+        <p class="sub">The five levels differ in the techniques you’ll need. Within a level, puzzles go from easy to hard.</p>
+        <ul class="levels">
+        <li>
+          <pre class="mini six" aria-hidden="true">5 · · · · ·
+· 6 · · · 1
+· 5 3 · · 6
+6 · · 3 5 ·
+4 · · · 6 ·
+· · · · · 5</pre>
+          <div><h3>Mini 6×6</h3><p>Short puzzles on a small grid. A good place to start.</p></div>
+          <b>40</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · 5 · 3 · · 2
+9 2 5 · 8 · · 1 ·
+7 · 6 · · · 8 · ·
+2 · · 1 · 5 · 8 ·
+6 · · 2 9 7 · · 1
+· 5 · 8 · 6 · · 7
+· · 3 · · · 6 · 8
+· 4 · · 6 · 1 3 9
+8 · · 3 · 9 · · ·</pre>
+          <div><h3>Easy</h3><p>One technique is enough: finding the only spot for a digit.</p></div>
+          <b>60</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · · · 1 2 4 6
+· · 9 · · 3 · · ·
+· · · 8 · · · 1 ·
+· · 6 4 · · 8 2 ·
+· · 5 · 9 · 6 · ·
+· 2 4 · · 6 9 · ·
+· 3 · · · 8 · · ·
+· · · 1 · · 7 · ·
+9 6 7 2 · · · · ·</pre>
+          <div><h3>Medium</h3><p>Notes, locked candidates and the first pairs come in handy.</p></div>
+          <b>80</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· 5 · 9 · · 4 · 7
+2 · · · · 6 · 1 ·
+· · · 3 · 5 · · ·
+· 3 6 · · · · 5 9
+· · · · · · · · ·
+9 1 · · · · 7 8 ·
+· · · 6 · 8 · · ·
+· 2 · 1 · · · · 5
+5 · 1 · · 3 · 4 ·</pre>
+          <div><h3>Hard</h3><p>You’ll rarely get by without hidden pairs and triples.</p></div>
+          <b>100</b>
+        </li>
+        <li>
+          <pre class="mini" aria-hidden="true">· · · 8 · · 5 · ·
+7 6 · · · · · · ·
+· · · 9 · · · 3 1
+· · 1 · 8 · 9 · 7
+· 9 8 7 · 1 2 6 ·
+6 · 4 · 9 · 1 · ·
+2 5 · · · 4 · · ·
+· · · · · · · 1 6
+· · 6 · · 9 · · ·</pre>
+          <div><h3>Expert</h3><p>Every puzzle needs an XY-wing, and most need an X-wing.</p></div>
+          <b>80</b>
+        </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Three themes</h2>
+        <p class="sub">The screens show the same puzzle. Pick a theme and this page changes too.</p>
+        <div class="skins">
+        <button type="button" data-set-skin="nurie" aria-pressed="false">
+          <img src="../assets/en-skin-nurie.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Nurie</b><span>light paper</span>
+        </button>
+        <button type="button" data-set-skin="masume" aria-pressed="false">
+          <img src="../assets/en-skin-masume.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Masume</b><span>squared notebook</span>
+        </button>
+        <button type="button" data-set-skin="ukabu" aria-pressed="false">
+          <img src="../assets/en-skin-ukabu.webp" alt="" width="640" height="1182" loading="lazy">
+          <b>Ukabu</b><span>night screen</span>
+        </button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Before you download</h2>
+        <dl class="facts">
+        <div><dt>No internet needed</dt><dd>Every puzzle ships with the game. Only ads use the network.</dd></div>
+        <div><dt>No sign-up</dt><dd>Games, records and statistics stay on your device.</dd></div>
+        <div><dt>There are ads</dt><dd>One may appear when you leave a puzzle. There are none while you solve.</dd></div>
+        <div><dt>Three hints per puzzle</dt><dd>You can get another by watching a video, if you want to.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Konstantin Ermolchev · <a href="mailto:asqd@mail.ru">asqd@mail.ru</a></p>
+      <p><a href="../privacy/en/">Privacy policy</a></p>
+    </footer>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
